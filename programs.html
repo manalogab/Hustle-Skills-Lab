@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programs | Hustle Basketball Skills Lab</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* ─── PROGRAMS ─── */
+  #programs { background: var(--black); }
+
+  .program-block {
+    display: grid; grid-template-columns: 1fr 1.5fr; gap: 0;
+    max-width: 1200px; margin: 0 auto 4px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: border-color 0.3s;
+  }
+  .program-block:hover { border-color: rgba(245,124,0,0.25); }
+  .program-block.reverse { direction: rtl; }
+  .program-block.reverse > * { direction: ltr; }
+
+  .program-visual {
+    background: var(--dark2);
+    min-height: 320px;
+    position: relative; overflow: hidden;
+  }
+  .program-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block; transition: transform 0.4s;
+    min-height: 320px;
+  }
+  .program-block:hover .program-visual img { transform: scale(1.04); }
+
+  .program-visual::before {
+    content: attr(data-num);
+    position: absolute; right: -10px; top: -10px; z-index: 1;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 180px; font-weight: 900; opacity: 0.12; line-height: 1;
+    color: var(--white); pointer-events: none;
+  }
+
+  .program-content { padding: 56px 48px; background: var(--dark); }
+
+  .program-eyebrow {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--orange); font-weight: 700; margin-bottom: 12px;
+  }
+  .program-content h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 4vw, 52px); font-weight: 900;
+    text-transform: uppercase; line-height: 1; margin-bottom: 20px;
+  }
+  .program-content h2 span { color: var(--orange); }
+  .program-content p {
+    color: rgba(255,255,255,0.6); font-size: 15px;
+    line-height: 1.8; margin-bottom: 28px; font-weight: 300;
+  }
+
+  .program-audience {
+    display: inline-flex; gap: 8px; align-items: center;
+    background: rgba(245,124,0,0.08); border: 1px solid rgba(245,124,0,0.2);
+    padding: 10px 18px; font-size: 12px; color: rgba(255,255,255,0.6);
+    letter-spacing: 1px; margin-bottom: 28px;
+  }
+  .program-audience strong { color: var(--orange); }
+
+  .feature-list { list-style: none; margin-bottom: 36px; }
+  .feature-list li {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 14px; color: rgba(255,255,255,0.7);
+  }
+  .feature-list li::before { content: '▸'; color: var(--orange); flex-shrink: 0; margin-top: 1px; }
+
+  /* ─── COMPARISON ─── */
+  #compare { background: var(--dark); }
+  .compare-table {
+    width: 100%; max-width: 1000px; margin: 48px auto 0;
+    border-collapse: collapse;
+  }
+  .compare-table th {
+    background: var(--orange); color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+    padding: 18px 24px; text-align: left;
+  }
+  .compare-table th:first-child { background: var(--dark2); color: rgba(255,255,255,0.4); font-size: 11px; }
+  .compare-table td { padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+  .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .compare-table td:first-child { color: rgba(255,255,255,0.5); font-size: 13px; letter-spacing: 1px; }
+  .compare-table .check { color: var(--orange); font-size: 16px; }
+  .compare-table .dash { color: rgba(255,255,255,0.15); }
+
+  /* ─── CTA ─── */
+  #prog-cta {
+    background: var(--orange); padding: 80px 48px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #prog-cta::before {
+    content: 'ENROLL'; position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Barlow Condensed', sans-serif; font-size: 200px; font-weight: 900;
+    opacity: 0.06; color: var(--black); white-space: nowrap;
+  }
+  #prog-cta h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(40px, 6vw, 72px); font-weight: 900; text-transform: uppercase;
+    color: var(--black); margin-bottom: 16px; position: relative; z-index: 1;
+  }
+  #prog-cta p {
+    color: rgba(0,0,0,0.65); font-size: 16px;
+    margin-bottom: 36px; position: relative; z-index: 1;
+  }
+  .btn-black {
+    background: var(--black); color: var(--orange);
+    padding: 16px 40px; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700;
+    text-decoration: none; display: inline-block; position: relative; z-index: 1;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: all 0.25s;
+  }
+  .btn-black:hover { background: #222; transform: translateY(-2px); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .program-block, .program-block.reverse { grid-template-columns: 1fr; direction: ltr; }
+    .program-visual { min-height: 240px; }
+    .program-visual img { min-height: 240px; }
+    .program-content { padding: 36px 20px; }
+    #prog-cta { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo-wrap">
+    <img src="hustle logo.jpg" alt="Hustle Basketball Skills Lab Logo" class="logo-circle">
+    <div class="logo-text">
+      <div class="hustle">Hustle</div>
+      <div class="sub">Basketball Skills Lab</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="programs.html">Programs</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Enroll Now</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="section-tag">What We Offer</div>
+    <h1>Our <span>Programs</span></h1>
+    <p>Four structured pathways designed to develop every type of basketball player — from first-timers to future varsity stars.</p>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section id="programs">
+
+  <!-- 1. Youth -->
+  <div class="program-block reveal">
+    <div class="program-visual" data-num="01">
+      <img src="https://scontent.fmnl3-2.fna.fbcdn.net/v/t51.82787-15/610676234_18094303091482618_5897596951302298175_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=13d280&_nc_ohc=PB3iD9wxgKkQ7kNvwE8NUVG&_nc_oc=AdlpNXYn4USvATuVo0Sbapn3NdFlNFP_E-FUIn57UheRkOiD9rMndjk4cXtro8pwr1k&_nc_zt=23&_nc_ht=scontent.fmnl3-2.fna&_nc_gid=LHvid4GPpTHxjqYPTUB03w&oh=00_AfvXUNaW6PbFoAGkf8U7JeUqRQmgPvdPO4Rk7dPIdLYGZw&oe=699F0979" alt="Youth basketball development">
+    </div>
+    <div class="program-content">
+      <div class="program-eyebrow">Program 01</div>
+      <h2>Youth <span>Development</span></h2>
+      <div class="program-audience">🎯 Best for: <strong>Ages 8–14 · Beginners</strong></div>
+      <p>Our Youth Development Program is the perfect starting point for young athletes who are just discovering their love for basketball. We build confidence, coordination, and a solid technical foundation in a fun and supportive environment.</p>
+      <ul class="feature-list">
+        <li>Basic dribbling and ball control</li>
+        <li>Proper shooting mechanics and form</li>
+        <li>Footwork and movement fundamentals</li>
+        <li>Coordination and agility drills</li>
+        <li>Introduction to team concepts and basketball IQ</li>
+        <li>Building confidence and a love for the game</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Enroll in This Program</a>
+    </div>
+  </div>
+
+  <!-- 2. Skills -->
+  <div class="program-block reverse reveal">
+    <div class="program-visual" data-num="02">
+      <img src="https://scontent.fmnl3-1.fna.fbcdn.net/v/t39.30808-6/472227225_1161004375597032_7483252372700598427_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=dd6889&_nc_ohc=sBYfyjF6SMAQ7kNvwF8x_qD&_nc_oc=AdlqazL67NtfGGqcPJMRSvu0A7eZPA9kTXQFwES_N1W-rO1W9-lbfH6lj4rioalAXbU&_nc_zt=23&_nc_ht=scontent.fmnl3-1.fna&_nc_gid=yyNv49Q0rgV5GmO46bJJyA&oh=00_AfuINP90VGzl1JYzXnBhCegmjMkUn2GD18z0fv_Wv68cfw&oe=699F06B4" alt="Basketball skills training">
+    </div>
+    <div class="program-content">
+      <div class="program-eyebrow">Program 02</div>
+      <h2>Skills <span>Training</span></h2>
+      <div class="program-audience">🎯 Best for: <strong>Ages 12+ · Intermediate Athletes</strong></div>
+      <p>For players who already know the basics and are ready to take their game to the next level. This program dives deep into technical skill development across all aspects of the game, preparing athletes to compete with confidence.</p>
+      <ul class="feature-list">
+        <li>Advanced ball handling and dribble combos</li>
+        <li>Shooting off the catch and off the dribble</li>
+        <li>Footwork: pivoting, jab steps, euro steps</li>
+        <li>Defensive positioning and concepts</li>
+        <li>Reading the court and developing basketball IQ</li>
+        <li>Finishing at the rim and mid-range scoring</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Enroll in This Program</a>
+    </div>
+  </div>
+
+  <!-- 3. Elite -->
+  <div class="program-block reveal">
+    <div class="program-visual" data-num="03">
+      <img src="https://scontent.fmnl3-4.fna.fbcdn.net/v/t39.30808-6/484547830_1212542983776504_100220253844763963_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=dd6889&_nc_ohc=2IGp5qfToDAQ7kNvwG8R6rc&_nc_oc=Adl7lbLaldiWi2B6r8LmlCr_n_ZJ6TnFtcdrNOpOemgpQccAT4RoWOtCpWQJzZA_gfk&_nc_zt=23&_nc_ht=scontent.fmnl3-4.fna&_nc_gid=zciKAQgZpTXDB-Ta9Ztm8Q&oh=00_AfsNsUcCJGDT_B0jYE1q2Ra5ql1koRlK1IVkpGwWGr7NbA&oe=699EDB7F" alt="Elite basketball training">
+    </div>
+    <div class="program-content">
+      <div class="program-eyebrow">Program 03</div>
+      <h2>Elite <span>Training</span></h2>
+      <div class="program-audience">🎯 Best for: <strong>Competitive &amp; Varsity Athletes</strong></div>
+      <p>Our most intensive program, designed for serious athletes preparing for varsity tryouts, UAAP, NCAA, and other competitive leagues. High-intensity sessions that push athletes beyond their comfort zone and prepare them for real game pressure.</p>
+      <ul class="feature-list">
+        <li>High-intensity game-speed drills</li>
+        <li>Advanced offensive moves and counter-moves</li>
+        <li>Film study and game situation reads</li>
+        <li>Athletic conditioning and explosiveness training</li>
+        <li>Competitive scrimmage environments</li>
+        <li>Mental toughness and performance coaching</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Enroll in This Program</a>
+    </div>
+  </div>
+
+  <!-- 4. Private -->
+  <div class="program-block reverse reveal">
+    <div class="program-visual" data-num="04">
+      <img src="https://scontent.fmnl37-1.fna.fbcdn.net/v/t39.30808-6/480545562_1189453319418804_904968960516459048_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=dd6889&_nc_ohc=3RNhDCnrTvMQ7kNvwEIOPGK&_nc_oc=AdmIEpGxk4AdKefzfeB-m8yddjq5vMggs9M1_pFZBRXl_74ce6z2dNDZV5Dtz10eTN4&_nc_zt=23&_nc_ht=scontent.fmnl37-1.fna&_nc_gid=9RjtTM0or93PkSwy14ax5w&oh=00_AfsmlqSjeIMXfsAT4pFH-NMb1lL_5YcdbZY410AftvxRZg&oe=699EFFE5" alt="Private basketball coaching">
+    </div>
+    <div class="program-content">
+      <div class="program-eyebrow">Program 04</div>
+      <h2>Private <span>Coaching</span></h2>
+      <div class="program-audience">🎯 Best for: <strong>All Levels · Maximum Focus</strong></div>
+      <p>One-on-one sessions directly with Coach JR. This is the fastest path to improvement — fully personalized to your specific strengths, weaknesses, and goals. Flexible scheduling makes it perfect for athletes with busy school or work commitments.</p>
+      <ul class="feature-list">
+        <li>Custom training plan tailored to your goals</li>
+        <li>100% individual attention from Coach JR</li>
+        <li>Flexible scheduling and session length</li>
+        <li>Detailed progress tracking and feedback</li>
+        <li>Accelerated skill development timeline</li>
+        <li>Mental game and confidence coaching</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Book a Session</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- COMPARISON -->
+<section id="compare">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-tag">Compare</div>
+    <h2 class="section-title">Program <span>Comparison</span></h2>
+  </div>
+  <table class="compare-table reveal">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Youth Dev.</th>
+        <th>Skills</th>
+        <th>Elite</th>
+        <th>Private</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Ages 8–12</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+      <tr><td>Ages 13+</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Fundamentals Training</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Advanced Drills</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Game-Speed Training</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>1-on-1 with Coach JR</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+      <tr><td>Personalized Plan</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+      <tr><td>Conditioning</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CTA -->
+<section id="prog-cta">
+  <h2>Ready to Choose Your Program?</h2>
+  <p>Message us on Facebook or fill out the enrollment form. We'll help you find the right fit.</p>
+  <a href="contact.html" class="btn-black">Enroll Now →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="index.html" class="logo-wrap" style="text-decoration:none;">
+    <img src="hustle logo.jpg" alt="Hustle Basketball Skills Lab Logo" class="logo-circle" style="width:40px;height:40px;">
+    <div class="logo-text">
+      <div class="hustle" style="font-size:16px;">Hustle</div>
+      <div class="sub" style="font-size:8px;">Basketball Skills Lab</div>
+    </div>
+  </a>
+  <div class="footer-copy">© 2025 Hustle Basketball Skills Lab · Floridablanca, Pampanga, Philippines</div>
+  <div class="social-links">
+    <a href="https://www.facebook.com/hustlemanila/" class="social-link">f</a>
+    <a href="https://www.instagram.com/hustlebasketball_skillslab/" class="social-link">ig</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
